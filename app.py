@@ -11,6 +11,7 @@ import json
 import os
 import time
 
+import altair as alt
 import cv2
 import joblib
 import numpy as np
@@ -236,14 +237,37 @@ with tab2:
                     st.dataframe(feat_table, use_container_width=True, hide_index=True)
 
                     st.caption("Distribusi Rata-rata Kanal Warna RGB (Piksel ROI)")
-                    st.bar_chart(
-                        pd.DataFrame(
-                            {
-                                "Kanal": ["Red", "Green", "Blue"],
-                                "Intensitas": [feats["Mean_R"], feats["Mean_G"], feats["Mean_B"]],
-                            }
-                        ).set_index("Kanal")
+                    rgb_df = pd.DataFrame(
+                        {
+                            "Kanal": ["Red", "Green", "Blue"],
+                            "Intensitas": [
+                                round(float(feats["Mean_R"]), 2),
+                                round(float(feats["Mean_G"]), 2),
+                                round(float(feats["Mean_B"]), 2),
+                            ],
+                        }
                     )
+                    rgb_bars = (
+                        alt.Chart(rgb_df)
+                        .mark_bar(cornerRadiusTopLeft=6, cornerRadiusTopRight=6)
+                        .encode(
+                            x=alt.X("Kanal:N", sort=["Red", "Green", "Blue"], title="Kanal Warna"),
+                            y=alt.Y("Intensitas:Q", scale=alt.Scale(domain=[0, 255]), title="Rata-rata Intensitas (0–255)"),
+                            color=alt.Color(
+                                "Kanal:N",
+                                scale=alt.Scale(
+                                    domain=["Red", "Green", "Blue"],
+                                    range=["#EF4444", "#22C55E", "#3B82F6"],
+                                ),
+                                legend=None,
+                            ),
+                            tooltip=["Kanal", "Intensitas"],
+                        )
+                    )
+                    rgb_labels = rgb_bars.mark_text(dy=-8, fontWeight="bold").encode(
+                        text=alt.Text("Intensitas:Q", format=".1f"),
+                    )
+                    st.altair_chart((rgb_bars + rgb_labels).properties(height=280), use_container_width=True)
 
                     report_txt = (
                         "LAPORAN PREDIKSI KUALITAS PISANG (PIPELINE PCD)\n"
