@@ -1,0 +1,12 @@
+data/
+tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/*.log
+outputs/dl_err.txt
+outputs/verify_final_doc.md
+outputs/bab4_5_batch.json
+outputs/delete_placeholder.json
+outputs/fix_heading_styles.json
+outputs/banana_pcd_features.csv

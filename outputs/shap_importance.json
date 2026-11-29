@@ -1,0 +1,51 @@
+{
+  "global_mean_abs_shap": {
+    "Mean_R": 0.9619020223617554,
+    "GLCM_Energy": 0.6146291494369507,
+    "Mean_G": 0.49007734656333923,
+    "GLCM_Homogeneity": 0.3767680823802948,
+    "GLCM_Correlation": 0.372422456741333,
+    "Mean_B": 0.35280144214630127,
+    "GLCM_Contrast": 0.10587864369153976
+  },
+  "per_class_mean_abs_shap": {
+    "overripe": {
+      "Mean_R": 0.4481757879257202,
+      "Mean_G": 0.5586162805557251,
+      "Mean_B": 0.24193817377090454,
+      "GLCM_Contrast": 0.09008197486400604,
+      "GLCM_Correlation": 0.3969089388847351,
+      "GLCM_Energy": 1.0346121788024902,
+      "GLCM_Homogeneity": 0.4836825132369995
+    },
+    "ripe": {
+      "Mean_R": 1.3938473463058472,
+      "Mean_G": 0.08881581574678421,
+      "Mean_B": 0.49160680174827576,
+      "GLCM_Contrast": 0.05682384595274925,
+      "GLCM_Correlation": 0.4161630868911743,
+      "GLCM_Energy": 0.3662079870700836,
+      "GLCM_Homogeneity": 0.47726327180862427
+    },
+    "rotten": {
+      "Mean_R": 0.5399137735366821,
+      "Mean_G": 0.35712745785713196,
+      "Mean_B": 0.16000381112098694,
+      "GLCM_Contrast": 0.24646954238414764,
+      "GLCM_Correlation": 0.36441582441329956,
+      "GLCM_Energy": 0.21874862909317017,
+      "GLCM_Homogeneity": 0.3795718848705292
+    },
+    "unripe": {
+      "Mean_R": 1.4656715393066406,
+      "Mean_G": 0.9557498693466187,
+      "Mean_B": 0.5176569223403931,
+      "GLCM_Contrast": 0.030139150097966194,
+      "GLCM_Correlation": 0.31220200657844543,
+      "GLCM_Energy": 0.8389491438865662,
+      "GLCM_Homogeneity": 0.16655462980270386
+    }
+  },
+  "dominant_color_unripe": "Mean_R",
+  "dominant_texture_rotten": "GLCM_Homogeneity"
+}
