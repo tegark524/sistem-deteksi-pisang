@@ -11,10 +11,10 @@ Purwarupa sistem klasifikasi empat tingkat kematangan buah pisang (*Unripe*, *Ri
 4. **Klasifikasi & Explainability:** Normalisasi `StandardScaler`, pelatihan **XGBoost Tuned** (`GridSearchCV` + *5-Fold Stratified Cross-Validation*), dan interpretasi kontribusi fitur menggunakan **SHAP**.
 
 ## Ringkasan Hasil Simulasi (2.000 Citra Seimbang, 400 Data Uji)
-- **Baseline Decision Tree (7 Fitur PCD):** Akurasi `71,00%`, Macro F1 `0,7120`
-- **XGBoost Tuned (6 Fitur Warna Global, Tanpa Segmentasi & GLCM):** Akurasi `71,00%`, Macro F1 `0,7079`, ROC-AUC `0,9119`
-- **XGBoost Tuned (Pipeline PCD):** Akurasi **`80,75%`**, Macro F1 **`0,8041`**, ROC-AUC **`0,9401`**
-- **5-Fold Stratified Cross-Validation:** **`80,38% ± 2,25%`**
+- **Baseline Decision Tree (7 Fitur PCD):** Akurasi `79,00%`, Macro F1 `0,7903`
+- **XGBoost Tuned (6 Fitur Warna Global, Tanpa Segmentasi & GLCM):** Akurasi `70,25%`, Macro F1 `0,6999`, ROC-AUC `0,9162`
+- **XGBoost Tuned (Pipeline PCD — Masked-Only GLCM):** Akurasi **`86,00%`**, Macro F1 **`0,8588`**, ROC-AUC **`0,9686`**
+- **5-Fold Stratified Cross-Validation:** **`83,94% ± 1,21%`**
 
 ## Menjalankan Aplikasi Secara Lokal
 ```bash

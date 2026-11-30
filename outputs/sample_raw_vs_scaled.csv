@@ -2,8 +2,8 @@ Fitur,Sampel Asli (Raw),Sampel Ter-scale (StandardScaler)
 Mean_R,139.6906,0.0138
 Mean_G,98.2957,-0.7674
 Mean_B,55.5014,-0.1022
-GLCM_Contrast,341.6623,-0.7080
-GLCM_Correlation,0.9462,0.8328
-GLCM_Energy,0.4684,0.2672
-GLCM_Homogeneity,0.6139,0.0095
+GLCM_Contrast,78.9018,0.1059
+GLCM_Correlation,0.9461,0.3516
+GLCM_Energy,0.0312,-1.1019
+GLCM_Homogeneity,0.2887,-0.4718
 Label,rotten,2 (rotten)

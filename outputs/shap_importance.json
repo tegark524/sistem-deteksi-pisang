@@ -1,51 +1,51 @@
 {
   "global_mean_abs_shap": {
-    "Mean_R": 0.9619020223617554,
-    "GLCM_Energy": 0.6146291494369507,
-    "Mean_G": 0.49007734656333923,
-    "GLCM_Homogeneity": 0.3767680823802948,
-    "GLCM_Correlation": 0.372422456741333,
-    "Mean_B": 0.35280144214630127,
-    "GLCM_Contrast": 0.10587864369153976
+    "Mean_R": 1.002671241760254,
+    "GLCM_Correlation": 0.9363343119621277,
+    "GLCM_Homogeneity": 0.7401567101478577,
+    "GLCM_Contrast": 0.7160605788230896,
+    "Mean_G": 0.573899507522583,
+    "Mean_B": 0.5111891031265259,
+    "GLCM_Energy": 0.27239683270454407
   },
   "per_class_mean_abs_shap": {
     "overripe": {
-      "Mean_R": 0.4481757879257202,
-      "Mean_G": 0.5586162805557251,
-      "Mean_B": 0.24193817377090454,
-      "GLCM_Contrast": 0.09008197486400604,
-      "GLCM_Correlation": 0.3969089388847351,
-      "GLCM_Energy": 1.0346121788024902,
-      "GLCM_Homogeneity": 0.4836825132369995
+      "Mean_R": 0.6616064310073853,
+      "Mean_G": 0.8263136148452759,
+      "Mean_B": 0.6051605343818665,
+      "GLCM_Contrast": 0.8516861200332642,
+      "GLCM_Correlation": 0.849975049495697,
+      "GLCM_Energy": 0.2061941921710968,
+      "GLCM_Homogeneity": 1.4401004314422607
     },
     "ripe": {
-      "Mean_R": 1.3938473463058472,
-      "Mean_G": 0.08881581574678421,
-      "Mean_B": 0.49160680174827576,
-      "GLCM_Contrast": 0.05682384595274925,
-      "GLCM_Correlation": 0.4161630868911743,
-      "GLCM_Energy": 0.3662079870700836,
-      "GLCM_Homogeneity": 0.47726327180862427
+      "Mean_R": 1.4256271123886108,
+      "Mean_G": 0.21759219467639923,
+      "Mean_B": 0.7755427360534668,
+      "GLCM_Contrast": 0.8056520223617554,
+      "GLCM_Correlation": 0.32374244928359985,
+      "GLCM_Energy": 0.3150769770145416,
+      "GLCM_Homogeneity": 0.7748711109161377
     },
     "rotten": {
-      "Mean_R": 0.5399137735366821,
-      "Mean_G": 0.35712745785713196,
-      "Mean_B": 0.16000381112098694,
-      "GLCM_Contrast": 0.24646954238414764,
-      "GLCM_Correlation": 0.36441582441329956,
-      "GLCM_Energy": 0.21874862909317017,
-      "GLCM_Homogeneity": 0.3795718848705292
+      "Mean_R": 0.47358158230781555,
+      "Mean_G": 0.26450687646865845,
+      "Mean_B": 0.15267397463321686,
+      "GLCM_Contrast": 0.6203797459602356,
+      "GLCM_Correlation": 0.4630279541015625,
+      "GLCM_Energy": 0.37664130330085754,
+      "GLCM_Homogeneity": 0.3049059808254242
     },
     "unripe": {
-      "Mean_R": 1.4656715393066406,
-      "Mean_G": 0.9557498693466187,
-      "Mean_B": 0.5176569223403931,
-      "GLCM_Contrast": 0.030139150097966194,
-      "GLCM_Correlation": 0.31220200657844543,
-      "GLCM_Energy": 0.8389491438865662,
-      "GLCM_Homogeneity": 0.16655462980270386
+      "Mean_R": 1.4498693943023682,
+      "Mean_G": 0.9871853590011597,
+      "Mean_B": 0.511379063129425,
+      "GLCM_Contrast": 0.5865250825881958,
+      "GLCM_Correlation": 2.1085920333862305,
+      "GLCM_Energy": 0.19167499244213104,
+      "GLCM_Homogeneity": 0.4407496154308319
     }
   },
   "dominant_color_unripe": "Mean_R",
-  "dominant_texture_rotten": "GLCM_Homogeneity"
+  "dominant_texture_rotten": "GLCM_Contrast"
 }

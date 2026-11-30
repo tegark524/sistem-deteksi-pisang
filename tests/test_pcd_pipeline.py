@@ -85,5 +85,16 @@ class TestPCDPipeline(unittest.TestCase):
         self.assertGreater(bilateral_psnr, noisy_psnr)
 
 
+    def test_masked_glcm_excludes_background_pixels(self):
+        # Pisang kuning seragam mulus di atas latar putih bersih
+        smooth_white = np.full((120, 120, 3), 255, dtype=np.uint8)
+        cv2.ellipse(smooth_white, (60, 60), (28, 42), 25, 0, 360, (40, 215, 240), -1)
+
+        feats, _ = extract_pcd_features(smooth_white)
+        # Tanpa artefak tepi latar belakang 0, permukaan seragam harus punya Contrast sangat rendah
+        self.assertLess(feats["GLCM_Contrast"], 35.0)
+        self.assertGreater(feats["GLCM_Homogeneity"], 0.70)
+
+
 if __name__ == "__main__":
     unittest.main()

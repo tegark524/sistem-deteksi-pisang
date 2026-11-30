@@ -14,7 +14,6 @@ import cv2
 import numpy as np
 import pandas as pd
 from PIL import Image
-from skimage.feature import graycomatrix, graycoprops
 
 FEATURE_COLUMNS: list[str] = [
     "Mean_R",
@@ -35,7 +34,66 @@ LEGACY_FEATURE_COLUMNS: list[str] = [
     "Std_B",
 ]
 
-GLCM_ANGLES: list[float] = [0.0, np.pi / 4.0, np.pi / 2.0, 3.0 * np.pi / 4.0]
+GLCM_OFFSETS: list[tuple[int, int]] = [(0, 1), (-1, 1), (-1, 0), (-1, -1)]
+_LEVELS = np.arange(256, dtype=np.float64)
+_DIFF_SQ = (_LEVELS[:, None] - _LEVELS[None, :]) ** 2
+_INV_DIFF_SQ = 1.0 / (1.0 + _DIFF_SQ)
+
+
+def compute_masked_glcm(gray: np.ndarray, mask_bool: np.ndarray) -> tuple[float, float, float, float]:
+    """Menghitung Contrast, Correlation, Energy, dan Homogeneity GLCM khusus pada pasangan piksel di dalam mask."""
+    h, w = gray.shape
+    contrasts, correlations, energies, homogeneities = [], [], [], []
+
+    for dr, dc in GLCM_OFFSETS:
+        r1_start = max(0, -dr)
+        r1_end = min(h, h - dr)
+        c1_start = max(0, -dc)
+        c1_end = min(w, w - dc)
+
+        r2_start = r1_start + dr
+        r2_end = r1_end + dr
+        c2_start = c1_start + dc
+        c2_end = c1_end + dc
+
+        valid = mask_bool[r1_start:r1_end, c1_start:c1_end] & mask_bool[r2_start:r2_end, c2_start:c2_end]
+        if not np.any(valid):
+            continue
+
+        v1 = gray[r1_start:r1_end, c1_start:c1_end][valid].astype(np.int32)
+        v2 = gray[r2_start:r2_end, c2_start:c2_end][valid].astype(np.int32)
+
+        idx = v1 * 256 + v2
+        cooc = np.bincount(idx, minlength=65536).reshape((256, 256)).astype(np.float64)
+        cooc = cooc + cooc.T
+        total = cooc.sum()
+        if total <= 0:
+            continue
+
+        p = cooc / total
+        contrasts.append(float(np.sum(p * _DIFF_SQ)))
+        homogeneities.append(float(np.sum(p * _INV_DIFF_SQ)))
+        energies.append(float(np.sqrt(np.sum(p * p))))
+
+        px = p.sum(axis=1)
+        mu = float(np.sum(_LEVELS * px))
+        var = float(np.sum(((_LEVELS - mu) ** 2) * px))
+        if var > 1e-12:
+            centered = _LEVELS - mu
+            corr = float(np.sum(p * (centered[:, None] * centered[None, :])) / var)
+        else:
+            corr = 1.0
+        correlations.append(corr)
+
+    if not contrasts:
+        return 0.0, 1.0, 1.0, 1.0
+
+    return (
+        float(np.mean(contrasts)),
+        float(np.mean(correlations)),
+        float(np.mean(energies)),
+        float(np.mean(homogeneities)),
+    )
 
 
 def pil_to_bgr(pil_image: Image.Image) -> np.ndarray:
@@ -121,31 +179,11 @@ def extract_pcd_features(img_bgr: np.ndarray) -> tuple[dict[str, float], dict[st
         roi_pixels = roi_rgb.reshape(-1, 3)
     mean_r, mean_g, mean_b = np.mean(roi_pixels, axis=0)
 
-    # 2. Ekstraksi 4 Fitur Tekstur GLCM (Momen Orde Kedua pada bounding box Grayscale ROI)
+    # 2. Ekstraksi 4 Fitur Tekstur GLCM (Momen Orde Kedua khusus pasangan piksel ROI)
     gray_roi = cv2.cvtColor(roi_bgr, cv2.COLOR_BGR2GRAY)
-    ys, xs = np.where(mask_bool)
-    if ys.size > 0 and xs.size > 0:
-        y_min, y_max = int(ys.min()), int(ys.max()) + 1
-        x_min, x_max = int(xs.min()), int(xs.max()) + 1
-        gray_crop = gray_roi[y_min:y_max, x_min:x_max]
-    else:
-        gray_crop = gray_roi
-
-    if gray_crop.shape[0] < 2 or gray_crop.shape[1] < 2:
-        gray_crop = cv2.cvtColor(filtered_bgr, cv2.COLOR_BGR2GRAY)
-
-    glcm = graycomatrix(
-        gray_crop,
-        distances=[1],
-        angles=GLCM_ANGLES,
-        levels=256,
-        symmetric=True,
-        normed=True,
+    glcm_contrast, glcm_correlation, glcm_energy, glcm_homogeneity = compute_masked_glcm(
+        gray_roi, mask_bool
     )
-    glcm_contrast = float(np.mean(graycoprops(glcm, "contrast")))
-    glcm_correlation = float(np.mean(graycoprops(glcm, "correlation")))
-    glcm_energy = float(np.mean(graycoprops(glcm, "energy")))
-    glcm_homogeneity = float(np.mean(graycoprops(glcm, "homogeneity")))
 
     features: dict[str, float] = {
         "Mean_R": float(mean_r),

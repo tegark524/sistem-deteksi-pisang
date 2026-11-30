@@ -242,8 +242,14 @@ def build_batch(delete_start: int | None = None, delete_end: int | None = None) 
         ])
     ops.append(_table(t44))
 
+    means_map = {str(r["Kelas"]).lower(): r for _, r in means_df.iterrows()}
+    r_ripe = means_map["ripe"]
+    r_unripe = means_map["unripe"]
+    r_over = means_map["overripe"]
+    r_rot = means_map["rotten"]
+
     ops.append(_p(
-        "Berdasarkan Tabel 4.4, kelas Ripe menampilkan intensitas warna paling tinggi (Mean_R = 169,37; Mean_G = 151,49) disertai nilai GLCM_Homogeneity (0,6551) dan GLCM_Correlation (0,9406) tertinggi akibat permukaan kulit kuning karotenoid yang cerah dan merata. Sebaliknya, kelas Unripe secara khas menunjukkan nilai Mean_G (135,93) yang lebih tinggi daripada Mean_R (119,19) karena dominasi pigmen klorofil hijau. Memasuki fase Overripe, intensitas seluruh kanal warna menurun paling rendah (Mean_R = 108,30; Mean_G = 94,16; Mean_B = 47,84) dengan GLCM_Energy tertinggi (0,5205) seiring penggelapan kulit, sedangkan kelas Rotten memperlihatkan GLCM_Contrast tertinggi (824,54) serta GLCM_Homogeneity (0,5718) dan GLCM_Correlation (0,9073) terendah akibat kekasaran pola bercak nekrotik. Hubungan antar-fitur selanjutnya dianalisis melalui matriks korelasi Pearson; ditemukan korelasi linier positif yang kuat antar-kanal warna RGB serta hubungan terbalik antara GLCM_Contrast dan GLCM_Homogeneity, namun arsitektur berbasis pohon keputusan seperti XGBoost mampu memisahkan kombinasi fitur tersebut tanpa memerlukan reduksi dimensi tambahan. Matriks korelasi tujuh fitur visual hasil ekstraksi dapat diamati pada Gambar 4.3."
+        f"Berdasarkan Tabel 4.4 (dengan ekstraksi GLCM masked-only yang murni menghitung pasangan piksel di dalam ROI tanpa piksel latar belakang), kelas Ripe menampilkan intensitas warna paling tinggi (Mean_R = {r_ripe['Mean_R_mean']:.2f}; Mean_G = {r_ripe['Mean_G_mean']:.2f}) disertai GLCM_Energy tertinggi ({r_ripe['GLCM_Energy_mean']:.4f}). Sebaliknya, kelas Unripe secara khas menunjukkan nilai Mean_G ({r_unripe['Mean_G_mean']:.2f}) lebih tinggi daripada Mean_R ({r_unripe['Mean_R_mean']:.2f}) serta GLCM_Contrast terendah ({r_unripe['GLCM_Contrast_mean']:.2f}) dan GLCM_Correlation tertinggi ({r_unripe['GLCM_Correlation_mean']:.4f}) karena warna hijau klorofil dan permukaan yang relatif mulus. Memasuki fase Overripe, intensitas seluruh kanal warna menurun paling rendah (Mean_R = {r_over['Mean_R_mean']:.2f}; Mean_G = {r_over['Mean_G_mean']:.2f}; Mean_B = {r_over['Mean_B_mean']:.2f}) seiring penggelapan kulit, sedangkan kelas Rotten memperlihatkan GLCM_Contrast tertinggi ({r_rot['GLCM_Contrast_mean']:.2f}) serta GLCM_Energy terendah ({r_rot['GLCM_Energy_mean']:.4f}) akibat kekasaran pola bercak nekrotik. Hubungan antar-fitur selanjutnya dianalisis melalui matriks korelasi Pearson; ditemukan korelasi linier positif yang kuat antar-kanal warna RGB serta hubungan terbalik antara GLCM_Contrast dan GLCM_Homogeneity, namun arsitektur berbasis pohon keputusan seperti XGBoost mampu memisahkan kombinasi fitur tersebut tanpa memerlukan reduksi dimensi tambahan. Matriks korelasi tujuh fitur visual hasil ekstraksi dapat diamati pada Gambar 4.3."
     ))
     ops.append(_caption("Gambar 4.3", "Heatmap Matriks Korelasi Tujuh Fitur Visual (RGB ROI dan GLCM)"))
 
@@ -319,7 +325,7 @@ def build_batch(delete_start: int | None = None, delete_end: int | None = None) 
     ops.append(_caption("Gambar 4.6", f"SHAP Dependence Plot Fitur Warna Dominan ({dom_color}) pada Kelas Unripe"))
 
     ops.append(_p(
-        f"Sementara itu, untuk fitur tekstur GLCM pada pendeteksian pembusukan, {dom_tex} tercatat sebagai fitur tekstur dengan kontribusi terbesar pada kelas Rotten. Grafik ketergantungan memperlihatkan bahwa nilai {dom_tex} yang rendah (negatif setelah standardisasi) menghasilkan nilai SHAP positif tinggi yang mendorong prediksi ke kelas Rotten, memvalidasi secara empiris bahwa ketidakhomogenan permukaan akibat bercak nekrotik menjadi indikator utama pembusukan dibanding fase matang normal. Pola ketergantungan nilai {dom_tex} dalam mengidentifikasi kelas Rotten ditampilkan pada Gambar 4.7."
+        f"Sementara itu, untuk fitur tekstur GLCM pada pendeteksian pembusukan, {dom_tex} tercatat sebagai fitur tekstur dengan kontribusi terbesar pada kelas Rotten. Grafik ketergantungan memperlihatkan tren naik yang tegas: semakin tinggi nilai {dom_tex} (positif setelah standardisasi), semakin tinggi nilai SHAP positif yang mendorong prediksi ke kelas Rotten, memvalidasi secara empiris bahwa kekasaran dan kontras lokal bercak nekrotik pada kulit pisang menjadi indikator utama pembusukan dibanding fase matang normal. Pola ketergantungan nilai {dom_tex} dalam mengidentifikasi kelas Rotten ditampilkan pada Gambar 4.7."
     ))
     ops.append(_caption("Gambar 4.7", f"SHAP Dependence Plot Fitur Tekstur GLCM Dominan ({dom_tex}) pada Kelas Rotten"))
 

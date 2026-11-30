@@ -1,4 +1,4 @@
 Model,Akurasi,F1-Score Macro,Keterangan
-Baseline Decision Tree (7 Fitur PCD),71.00%,0.7120,Parameter Default
-XGBoost Tuned (6 Fitur Warna Global),71.00%,0.7079,"Tuned {'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 200}"
-XGBoost Tuned (Pipeline PCD: RGB ROI + GLCM),80.75%,0.8041,"Tuned {'learning_rate': 0.05, 'max_depth': 5, 'n_estimators': 200}"
+Baseline Decision Tree (7 Fitur PCD),79.00%,0.7903,Parameter Default
+XGBoost Tuned (6 Fitur Warna Global),70.25%,0.6999,"Tuned {'colsample_bytree': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'n_estimators': 200, 'subsample': 0.8}"
+XGBoost Tuned (Pipeline PCD: RGB ROI + GLCM),86.00%,0.8588,"Tuned {'colsample_bytree': 1.0, 'learning_rate': 0.1, 'max_depth': 5, 'n_estimators': 200, 'subsample': 0.8}"
